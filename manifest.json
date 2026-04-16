@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Reminder",
+  "version": "1.0.0",
+  "description": "작은 할 일부터 중요한 일정까지 놓치지 않도록, 알림을 편하게 설정하세요.",
+  "permissions": [
+    "alarms",
+    "notifications",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Reminder"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reminder</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="app">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <img class="logo" src="icons/icon128.png" width="44" height="44" alt="Reminder" />
+      <div>
+        <h1 class="title">Reminder</h1>
+        <p class="subtitle" id="activeCount">활성 알림 0개</p>
+      </div>
+    </div>
+    <button class="btn-icon" id="btnShowLog" title="기록 보기">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <rect x="2" y="3" width="12" height="1.5" rx="0.75" fill="currentColor"/>
+        <rect x="2" y="7.25" width="9" height="1.5" rx="0.75" fill="currentColor"/>
+        <rect x="2" y="11.5" width="6" height="1.5" rx="0.75" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main view -->
+  <div id="mainView">
+    <!-- Reminder list -->
+    <div class="section">
+      <div id="reminderList" class="reminder-list"></div>
+      <div id="emptyState" class="empty-state" style="display:none">
+        <div class="empty-icon">🔔</div>
+        <p>알림이 없어요</p>
+        <p class="empty-sub">아래 버튼으로 추가해보세요</p>
+      </div>
+    </div>
+
+    <!-- Add button -->
+    <button class="btn-add" id="btnAdd">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      새 알림 추가
+    </button>
+  </div>
+
+  <!-- Log view -->
+  <div id="logView" style="display:none">
+    <div class="log-header">
+      <button class="btn-back" id="btnBack" title="돌아가기" aria-label="돌아가기">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M10.5 3L5.5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <span class="log-title-text">알림 기록</span>
+      <button class="btn-text-sm" id="btnClearLog" title="기록 비우기" aria-label="기록 비우기">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 4.5h10M6 4.5v-1h4v1M5.5 6v6m5-6v6M4.5 4.5l.7 8a1.2 1.2 0 0 0 1.2 1h3.2a1.2 1.2 0 0 0 1.2-1l.7-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div id="logList" class="log-list"></div>
+    <div id="logEmpty" class="empty-state" style="display:none">
+      <div class="empty-icon">📋</div>
+      <p>기록이 없어요</p>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal">
+      <h2 class="modal-title" id="modalTitle">새 알림</h2>
+
+      <div class="field">
+        <label class="field-label">이름</label>
+        <input class="field-input" id="fieldName" placeholder="예) 물 마시기" maxlength="20" />
+      </div>
+
+      <div class="field">
+        <label class="field-label">메시지</label>
+        <input class="field-input" id="fieldMsg" placeholder="예) 한 잔 채울 시간이에요" maxlength="40" />
+      </div>
+
+      <div class="field">
+        <label class="field-label">반복 간격 (분)</label>
+        <input class="field-input" id="fieldInterval" type="number" min="1" max="180" value="30" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" id="btnModalCancel">취소</button>
+        <button class="btn-modal-ok" id="btnModalOk">저장</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
